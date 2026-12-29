@@ -85,7 +85,7 @@ Item {
         running===2 ? (problem ? "接收器无法启动。" : live ? "已断开。" : joined ? "iPhone 已接入但未完成连接。" : phone ? "已发现 iPhone 但未连接。" : "车辆未发现 iPhone。")+(exported===1 ? " 报告已保存在 U 盘上。" : " 请将报告保存到 U 盘（设置 → 测试）。") :
         running===1 ? (saving ? "正在保存报告和分析文件。请勿拔出 U 盘。" : step<2 ? "正在准备接收器。请勿插入 iPhone。" :
                        now ? (mainError ? "iPhone 已连接，但中央画面无法显示。请停止并保存报告（设置 → 测试）。" : "iPhone 已连接。") :
-                       live ? "iPhone 已断开连接。请重新插入线缆，或停止接收器。" :
+                       live ? "iPhone 已断开连接，请重新插入连接线。" :
                        joined ? "iPhone 正在连接。请解锁并允许 CarPlay。" :
                        phone ? "正在呼叫 iPhone。请解锁并允许 CarPlay。" :
                                "请解锁 iPhone 并用线缆连接。") :
