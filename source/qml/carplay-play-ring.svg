@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Volvo Sensus CarPlay source row icon: open ring with gap at bottom, play triangle inside.
+  viewBox 512×512; white on transparent. Tune ring r=192, stroke 28, gap ~40° at 6 o'clock.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" role="img" aria-label="CarPlay">
+  <!-- Ring: arc from ~8 o'clock to ~4 o'clock (large arc over the top), round caps -->
+  <path
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="28"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    d="M 190.37 436.42
+       A 192 192 0 1 0 321.63 436.42"
+  />
+  <!-- Play: equilateral-style triangle, optical center ~256,256 -->
+  <path
+    fill="#FFFFFF"
+    d="M 224 178 L 224 334 L 338 256 Z"
+  />
+</svg>
