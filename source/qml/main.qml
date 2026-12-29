@@ -157,7 +157,7 @@ Item {
             Text {
                 x: settings ? 36 : 104; anchors.verticalCenter: parent.verticalCenter
                 font.pixelSize: settings ? 40 : 30; font.bold: true; color: "white"
-                text: settings ? "Settings" : "SensusCarPlay"
+                text: settings ? "设置" : "SensusCarPlay"
             }
             Item {
                 objectName: "gear"
@@ -166,7 +166,7 @@ Item {
                 Text {
                     anchors.right: parent.right; anchors.rightMargin: 36; anchors.verticalCenter: parent.verticalCenter
                     font.pixelSize: 28; font.bold: settings; color: gearTap.pressed ? "white" : accent
-                    text: settings ? "Done" : "Settings"
+                    text: settings ? "完成" : "设置"
                 }
                 MouseArea { id: gearTap; anchors.fill: parent; onClicked: page=page ? 0 : 1 }
             }
@@ -258,7 +258,7 @@ Item {
                     color: page===index+1 ? "#444449" : tabTap.pressed ? "#303034" : "transparent"
                     Text {
                         anchors.centerIn: parent; font.pixelSize: 25; font.bold: page===index+1
-                        color: "white"; text: index ? "Test" : "General"
+                        color: "white"; text: index ? "测试" : "通用"
                     }
                     MouseArea { id: tabTap; anchors.fill: parent; onClicked: page=index+1 }
                 }
@@ -269,7 +269,7 @@ Item {
             x: 32; y: 212; width: parent.width-64; height: parent.height-212
             Rectangle {
                 width: parent.width; height: 100; radius: 24; color: surface
-                Text { x: 26; anchors.verticalCenter: parent.verticalCenter; font.pixelSize: 28; color: "white"; text: "Start with the car" }
+                Text { x: 26; anchors.verticalCenter: parent.verticalCenter; font.pixelSize: 28; color: "white"; text: "随车辆启动" }
                 Rectangle {
                     objectName: "switch"
                     anchors.right: parent.right; anchors.rightMargin: 24; y: 22; width: 98; height: 56; radius: 28
@@ -281,15 +281,15 @@ Item {
             Text {
                 objectName: "explain"
                 x: 22; y: 120; width: parent.width-44; wrapMode: Text.WordWrap; font.pixelSize: 24; color: autoFailed ? warning : secondary
-                text: autoFailed===2 ? "It went off by itself: the app did not open the last two times it was started with the car. You can turn it on again." :
-                          autoFailed ? "The setting could not be changed. Close the app, open it and try again." :
-                          autoStart ? "On (experimental). SensusCarPlay gets ready about a minute after the car is started. After the next start, open the app once: only then does it stay on. If the app does not open, restart the car once more, or plug in a USB stick with a file named SensusCarPlay-off." :
-                                      "Off. Experimental: turn it on to have CarPlay open by itself when you plug in the iPhone."
+                text: autoFailed===2 ? "已自动关闭：应用在最近两次随车辆启动时未能打开。您可以再次开启。" :
+                          autoFailed ? "无法更改该设置。请关闭应用后重新打开并重试。" :
+                          autoStart ? "已开启（实验功能）。车辆启动约一分钟后 SensusCarPlay 会开始准备。下次启动后请打开应用一次，之后才会保持运行。若应用未自动打开，请再重启车辆一次，或插入含有名为 SensusCarPlay-off 文件的 U 盘。" :
+                                      "已关闭。实验功能：开启后，插入 iPhone 时会自动打开 CarPlay。"
             }
             Text {
                 x: 22; anchors.bottom: parent.bottom; anchors.bottomMargin: 40; width: parent.width-44
                 wrapMode: Text.WordWrap; font.pixelSize: 20; color: secondary
-                text: "SensusCarPlay "+root.version+"\nBased on LIVI by Lasse Heitgres (https://github.com/f-io/LIVI). GPL-3.0, no warranty."
+                text: "SensusCarPlay "+root.version+"\n基于 Lasse Heitgres 的 LIVI（https://github.com/f-io/LIVI）。GPL-3.0，不提供担保。"
             }
         }
         // ---- the test: how far it has come, and the reports
@@ -374,7 +374,7 @@ Item {
         Rectangle {
             objectName: "carplay"
             anchors.fill: parent; visible: !!playing && big; z: 1; color: "black"
-            Text { anchors.centerIn: parent; font.pixelSize: 26; color: secondary; text: "Waiting for CarPlay…" }
+            Text { anchors.centerIn: parent; font.pixelSize: 26; color: secondary; text: "正在等待 CarPlay…" }
             MouseArea {
                 id: finger
                 anchors.fill: parent; enabled: !!full; preventStealing: true
