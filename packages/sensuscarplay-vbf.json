@@ -1,0 +1,25 @@
+{
+  "dest": "HDD4\\z\\..\\..\\HDD3\\Qt\\0x000000E9\\app\\",
+  "version": "AB",
+  "part_number": "32218469",
+  "ecu_address": "0x1201",
+  "files": [
+    { "name": "ManifestFile.ini", "path": "staging/ManifestFile.ini" },
+    { "name": "SensusCarPlay.exe", "path": "../source/out/package/SensusCarPlay.exe" },
+    { "name": "SensusCarPlayReceiver.exe", "path": "../source/out/package/SensusCarPlayReceiver.exe" },
+    { "name": "SensusCarPlayBluetooth.exe", "path": "../source/out/package/SensusCarPlayBluetooth.exe" },
+    { "name": "icon.png", "path": "../source/out/package/icon.png" },
+    { "name": "app_pane.png", "path": "../source/out/package/app_pane.png" },
+    { "name": "mini.png", "path": "../source/out/package/mini.png" },
+    { "name": "tile.png", "path": "../source/out/package/tile.png" },
+    { "name": "store.json", "path": "../source/out/package/store.json" },
+    { "name": "NOTICE.txt", "path": "../source/out/package/NOTICE.txt" },
+    { "name": "LICENSE.txt", "path": "../source/out/package/LICENSE.txt" },
+    { "name": "LICENSE-host.txt", "path": "../source/out/package/LICENSE-host.txt" },
+    { "name": "LICENSE-sdk.txt", "path": "../source/out/package/LICENSE-sdk.txt" },
+    { "name": "LICENSE-bearssl.txt", "path": "../source/out/package/LICENSE-bearssl.txt" },
+    { "name": "main.qml", "path": "../source/out/package/qml/main.qml", "dest": "HDD4\\z\\..\\..\\HDD3\\Qt\\0x000000E9\\app\\qml\\" },
+    { "name": "logo.png", "path": "../source/out/package/qml/logo.png", "dest": "HDD4\\z\\..\\..\\HDD3\\Qt\\0x000000E9\\app\\qml\\" },
+    { "name": "devices.png", "path": "../source/out/package/qml/devices.png", "dest": "HDD4\\z\\..\\..\\HDD3\\Qt\\0x000000E9\\app\\qml\\" }
+  ]
+}
