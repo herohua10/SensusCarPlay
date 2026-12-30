@@ -1,10 +1,10 @@
 {
   "dest": "HDD4\\z\\..\\..\\HDD3\\Qt\\0x000000E9\\app\\",
-  "version": "AB",
+  "version": "AE",
   "part_number": "32218469",
   "ecu_address": "0x1201",
   "files": [
-    { "name": "ManifestFile.ini", "path": "staging/ManifestFile.ini" },
+    { "name": "ManifestFile.ini", "path": "../source/out/package/ManifestFile.ini" },
     { "name": "SensusCarPlay.exe", "path": "../source/out/package/SensusCarPlay.exe" },
     { "name": "SensusCarPlayReceiver.exe", "path": "../source/out/package/SensusCarPlayReceiver.exe" },
     { "name": "SensusCarPlayBluetooth.exe", "path": "../source/out/package/SensusCarPlayBluetooth.exe" },
@@ -20,6 +20,7 @@
     { "name": "LICENSE-bearssl.txt", "path": "../source/out/package/LICENSE-bearssl.txt" },
     { "name": "main.qml", "path": "../source/out/package/qml/main.qml", "dest": "HDD4\\z\\..\\..\\HDD3\\Qt\\0x000000E9\\app\\qml\\" },
     { "name": "logo.png", "path": "../source/out/package/qml/logo.png", "dest": "HDD4\\z\\..\\..\\HDD3\\Qt\\0x000000E9\\app\\qml\\" },
+    { "name": "logo-green.png", "path": "../source/out/package/qml/logo-green.png", "dest": "HDD4\\z\\..\\..\\HDD3\\Qt\\0x000000E9\\app\\qml\\" },
     { "name": "devices.png", "path": "../source/out/package/qml/devices.png", "dest": "HDD4\\z\\..\\..\\HDD3\\Qt\\0x000000E9\\app\\qml\\" }
   ]
 }

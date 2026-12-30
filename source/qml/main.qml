@@ -51,9 +51,9 @@ Item {
     property int libraryCount: 0
     property int libraryKept: 0
     property int libraryCopying: 0
-    property string libraryGuide: libraries===1 ? (libraryCopying ? "正在复制到 U 盘" : "正在读取屏幕程序")+(libraryCount ? "："+libraryDone+" / "+libraryCount : "")+"。请保持 U 盘插入并保持此界面打开。" :
-        libraries===2 ? "已保存 "+libraryKept+" / "+libraryCount+" 个文件。可以拔出 U 盘。" :
-        libraries===3 ? "未找到 U 盘。请插入后再次点按。" : "无法复制屏幕程序。U 盘上的报告说明了原因。"
+    property string libraryGuide: libraries===1 ? (libraryCopying ? "Copying to the USB stick" : "Reading the screen programs")+(libraryCount ? ": "+libraryDone+" of "+libraryCount : "")+". Keep the stick in and this screen open." :
+        libraries===2 ? "Saved "+libraryKept+" of "+libraryCount+" files. You can remove the USB stick." :
+        libraries===3 ? "No USB stick found. Plug one in and tap again." : "The screen programs could not be copied. The report on the USB stick says why."
     // CarPlay without a cable: 1 it works, 2 it is over, 3 it broke off. How far it came over Bluetooth;
     // the car's hotspot: 1 ready, 2 not told, 3 it does not go on; knocks: 1 our answer is lost, 2 the phone got through;
     // far: 1 a guest of the hotspot answers the radio, 2 the iPhone was found there, 4 it agreed to connect
@@ -63,33 +63,33 @@ Item {
     property int hotspot: 0
     property int knocks: 0
     property int far: 0
-    property string blueGuide: "无线测试："+(blue===1 ?
-        (now ? (mainPictures ? "成功，CarPlay 已无线运行。" : "iPhone 已连接，等待画面。") : live ? "iPhone 已断开，可能会重新连接。" : joined ? "iPhone 已通过 Wi-Fi 到达。请解锁并允许 CarPlay。" :
-         blueStep<2 ? "正在启动。" : blueStep===2 ? "请在 iPhone 上关闭再打开蓝牙。若一分钟内无反应，在 iPhone 上移除该车辆并重新配对。" :
-         blueStep<7 ? "iPhone 正在与车辆通信，请稍候。" :
-         blueStep===7 ? (hotspot===2 || hotspot===3 ? "请打开车辆 Wi-Fi 热点设置并开启热点。" : "iPhone 需要 Wi-Fi，正在准备车辆热点。") :
-         far>=4 ? "iPhone 已同意连接。请解锁并等待。" : far>=2 ? "已在热点上发现 iPhone，正在请求连接。" : "请确认 iPhone 已连接车辆热点，然后等待。") :
-        (mainPictures ? "成功，CarPlay 曾无线运行。" : live ? "iPhone 已连接，但未收到画面。" : joined ? "iPhone 已通过 Wi-Fi 到达，但未完成。" :
-         blue===3 ? "意外中断。" :
-         blueStep<2 ? "车辆未允许接入，错误 "+blueError+"。" : blueStep===2 ? "iPhone 未响应。" :
-         blueStep<5 ? "iPhone 已响应，但未接受连接。" : blueStep===5 ? "iPhone 已接受连接，但未认可签名。" :
-         blueStep===6 ? "iPhone 已接受连接，但未请求 CarPlay。" : blueStep===7 ? "车辆未提供热点。" :
-         knocks===1 ? "iPhone 通过 Wi-Fi 呼叫，但回应未送达。" : far>=4 ? "iPhone 已同意连接，但未到达车辆。" : far>=2 ? "已在热点上发现 iPhone，但未同意连接。" : far===1 ? "热点上有设备响应，但不是支持 CarPlay 的 iPhone。" : "热点上无设备响应车辆。")+(exported===1 ? " 报告已保存在 U 盘上。" : " 请将报告保存到 U 盘（设置 → 测试）。"))
+    property string blueGuide: "Wireless test: "+(blue===1 ?
+        (now ? (mainPictures ? "it works, CarPlay runs without a cable." : "the iPhone is connected, waiting for the picture.") : live ? "the iPhone disconnected. It may come again." : joined ? "the iPhone has reached us over Wi-Fi. Unlock it and allow CarPlay." :
+         blueStep<2 ? "starting." : blueStep===2 ? "on the iPhone turn Bluetooth off and on. If nothing happens in a minute, remove the car there and pair it again." :
+         blueStep<7 ? "the iPhone is talking to us. Please wait." :
+         blueStep===7 ? (hotspot===2 || hotspot===3 ? "please open the car’s Wi-Fi hotspot settings and turn the hotspot on." : "the iPhone wants the Wi-Fi, getting the car’s hotspot ready.") :
+         far>=4 ? "the iPhone agreed to connect. Unlock it and wait." : far>=2 ? "the iPhone was found on the hotspot, asking it to connect." : "check that the iPhone is on the car’s hotspot, then wait.") :
+        (mainPictures ? "success, CarPlay ran without a cable." : live ? "the iPhone connected, but no picture came." : joined ? "the iPhone reached us over Wi-Fi, but did not finish." :
+         blue===3 ? "it stopped unexpectedly." :
+         blueStep<2 ? "the car did not let us in, error "+blueError+"." : blueStep===2 ? "the iPhone did not come." :
+         blueStep<5 ? "the iPhone came, but did not accept us." : blueStep===5 ? "the iPhone accepted us, but not the signature." :
+         blueStep===6 ? "the iPhone accepted us, but did not ask for CarPlay." : blueStep===7 ? "the car did not give us its hotspot." :
+         knocks===1 ? "the iPhone called us over Wi-Fi, but our answer did not get back." : far>=4 ? "the iPhone agreed to connect, but did not reach us." : far>=2 ? "the iPhone was found on the hotspot, but did not agree to connect." : far===1 ? "a device on the hotspot answered, but no iPhone with CarPlay." : "nothing on the hotspot answered the radio.")+(exported===1 ? " The report is on the USB stick." : " Save the report to a USB stick (Settings, Test)."))
     Timer { running: !!sure; interval: 5000; onTriggered: sure=0 }
     onRunningChanged: sure=0
     signal wantsFullScreen()
     signal probe(int what)
     property bool over: running>1
-    property string guide: running===4 ? "接收器未能启动。" :
-        running===3 ? "接收器意外停止。请将报告保存到 U 盘（设置 → 测试）。" :
-        running===2 ? (problem ? "接收器无法启动。" : live ? "已断开。" : joined ? "iPhone 已接入但未完成连接。" : phone ? "已发现 iPhone 但未连接。" : "车辆未发现 iPhone。")+(exported===1 ? " 报告已保存在 U 盘上。" : " 请将报告保存到 U 盘（设置 → 测试）。") :
-        running===1 ? (saving ? "正在保存报告和分析文件。请勿拔出 U 盘。" : step<2 ? "正在准备接收器。请勿插入 iPhone。" :
-                       now ? (mainError ? "iPhone 已连接，但中央画面无法显示。请停止并保存报告（设置 → 测试）。" : "iPhone 已连接。") :
-                       live ? "iPhone 已断开连接，请重新插入连接线。" :
-                       joined ? "iPhone 正在连接。请解锁并允许 CarPlay。" :
-                       phone ? "正在呼叫 iPhone。请解锁并允许 CarPlay。" :
-                               "请解锁 iPhone 并用线缆连接。") :
-        "请先拔出 iPhone，然后点按连接。"
+    property string guide: running===4 ? "The receiver did not start." :
+        running===3 ? "The receiver stopped unexpectedly. Save the report to a USB stick (Settings, Test)." :
+        running===2 ? (problem ? "The receiver could not begin." : live ? "Disconnected." : joined ? "The iPhone joined but did not finish connecting." : phone ? "The iPhone was found but did not connect." : "The car did not see the iPhone.")+(exported===1 ? " The report is on the USB stick." : " Save the report to a USB stick (Settings, Test).") :
+        running===1 ? (saving ? "Saving the report and files for analysis. Do not remove the USB stick." : step<2 ? "Preparing the receiver. Do not plug in the iPhone yet." :
+                       now ? (mainError ? "iPhone connected, but the centre picture does not work. Stop and save the report (Settings, Test)." : "iPhone connected.") :
+                       live ? "The iPhone disconnected. Plug it in again or stop the receiver." :
+                       joined ? "The iPhone is connecting. Unlock it and allow CarPlay." :
+                       phone ? "Calling the iPhone. Unlock it and allow CarPlay." :
+                               "Now unlock the iPhone and plug it in with a cable.") :
+        "Unplug the iPhone, then tap Connect."
     // 0 waiting, 1 good, 2 bad
     function none(text) { return over ? text : "waiting" }
     function row(name,good,bad,yes,no) { return [name, good ? yes : bad ? no : none("not reached"), good ? 1 : bad ? 2 : 0] }
@@ -121,13 +121,13 @@ Item {
     property bool failed: running===3 || running===4 || (running===2 && !live) ||
                           !!mainError || blue===3 || libraries>=3
     property string headline: libraries && running!==1 && blue!==1 ?
-                                  ["", "正在保存文件", "文件已保存", "需要 U 盘", "复制失败"][libraries] :
-                              blue ? (blue===1 ? "无线测试" : "测试完成") :
-                              running===1 ? (saving ? "正在保存报告" : step<2 ? "准备中" :
-                                  now ? (mainError ? "显示不可用" : "已连接") :
-                                  live ? "已断开" : joined || phone ? "连接中" : "请插入 iPhone") :
-                              failed ? "连接失败" : running ? "已断开" : "连接 iPhone"
-    property string actionText: running===1 ? "停止" : running ? "重新连接" : "连接"
+                                  ["", "Saving files", "Files saved", "USB drive needed", "Copy failed"][libraries] :
+                              blue ? (blue===1 ? "Wireless test" : "Test complete") :
+                              running===1 ? (saving ? "Saving report" : step<2 ? "Getting ready" :
+                                  now ? (mainError ? "Display unavailable" : "Connected") :
+                                  live ? "Disconnected" : joined || phone ? "Connecting" : "Plug in your iPhone") :
+                              failed ? "Connection failed" : running ? "Disconnected" : "Connect your iPhone"
+    property string actionText: running===1 ? "Stop" : running ? "Reconnect" : "Connect"
     property bool canConnect: libraries!==1 && blue!==1 && (running!==1 || step>1)
 
     // The radio owns this part of the tile. All controls stay below it.
@@ -153,11 +153,11 @@ Item {
         Item {
             visible: big
             width: parent.width; height: 100
-            Image { visible: !settings; x: 22; y: 10; width: 80; height: 80; source: "logo.png" }
+            Image { visible: !settings; x: 22; y: 10; width: 80; height: 80; source: "logo-green.png" }
             Text {
                 x: settings ? 36 : 104; anchors.verticalCenter: parent.verticalCenter
                 font.pixelSize: settings ? 40 : 30; font.bold: true; color: "white"
-                text: settings ? "设置" : "SensusCarPlay"
+                text: settings ? "Settings" : "SensusCarPlay"
             }
             Item {
                 objectName: "gear"
@@ -166,7 +166,7 @@ Item {
                 Text {
                     anchors.right: parent.right; anchors.rightMargin: 36; anchors.verticalCenter: parent.verticalCenter
                     font.pixelSize: 28; font.bold: settings; color: gearTap.pressed ? "white" : accent
-                    text: settings ? "完成" : "设置"
+                    text: settings ? "Done" : "Settings"
                 }
                 MouseArea { id: gearTap; anchors.fill: parent; onClicked: page=page ? 0 : 1 }
             }
@@ -184,14 +184,14 @@ Item {
                 width: parent.width; horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap; maximumLineCount: 3; elide: Text.ElideRight
                 font.pixelSize: 26; color: failed ? warning : secondary
-                text: banner && now && !mainError && !blue ? "请在中央显示屏打开 CarPlay。" :
-                      running || blue || libraries ? words : "打开全屏以开始使用。"
+                text: banner && now && !mainError && !blue ? "Open CarPlay on the centre display." :
+                      running || blue || libraries ? words : "Open full screen to get started."
             }
             Rectangle {
                 objectName: "wide"
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: 352; height: 86; radius: 43; color: larger.pressed ? "#0055b7" : "#076bdf"
-                Text { objectName: "wideText"; anchors.centerIn: parent; font.pixelSize: 29; font.bold: true; color: "white"; text: "全屏" }
+                Text { objectName: "wideText"; anchors.centerIn: parent; font.pixelSize: 29; font.bold: true; color: "white"; text: "Full screen" }
             }
         }
         Item {
@@ -242,8 +242,8 @@ Item {
                 }
                 Text {
                     font.pixelSize: 22; color: secondary
-                    text: (blue===1 ? "无线" : "USB") + (now ? " 已连接" : running===1 || blue===1 ? " 进行中" : " 空闲") +
-                          (autoStart ? "   •   自动启动已开启" : "")
+                    text: (blue===1 ? "Wireless" : "USB") + (now ? " connected" : running===1 || blue===1 ? " active" : " idle") +
+                          (autoStart ? "   •   Auto-start on" : "")
                 }
             }
         }
@@ -258,7 +258,7 @@ Item {
                     color: page===index+1 ? "#444449" : tabTap.pressed ? "#303034" : "transparent"
                     Text {
                         anchors.centerIn: parent; font.pixelSize: 25; font.bold: page===index+1
-                        color: "white"; text: index ? "测试" : "通用"
+                        color: "white"; text: index ? "Test" : "General"
                     }
                     MouseArea { id: tabTap; anchors.fill: parent; onClicked: page=index+1 }
                 }
@@ -269,7 +269,7 @@ Item {
             x: 32; y: 212; width: parent.width-64; height: parent.height-212
             Rectangle {
                 width: parent.width; height: 100; radius: 24; color: surface
-                Text { x: 26; anchors.verticalCenter: parent.verticalCenter; font.pixelSize: 28; color: "white"; text: "随车辆启动" }
+                Text { x: 26; anchors.verticalCenter: parent.verticalCenter; font.pixelSize: 28; color: "white"; text: "Start with the car" }
                 Rectangle {
                     objectName: "switch"
                     anchors.right: parent.right; anchors.rightMargin: 24; y: 22; width: 98; height: 56; radius: 28
@@ -281,15 +281,15 @@ Item {
             Text {
                 objectName: "explain"
                 x: 22; y: 120; width: parent.width-44; wrapMode: Text.WordWrap; font.pixelSize: 24; color: autoFailed ? warning : secondary
-                text: autoFailed===2 ? "已自动关闭：应用在最近两次随车辆启动时未能打开。您可以再次开启。" :
-                          autoFailed ? "无法更改该设置。请关闭应用后重新打开并重试。" :
-                          autoStart ? "已开启（实验功能）。车辆启动约一分钟后 SensusCarPlay 会开始准备。下次启动后请打开应用一次，之后才会保持运行。若应用未自动打开，请再重启车辆一次，或插入含有名为 SensusCarPlay-off 文件的 U 盘。" :
-                                      "已关闭。实验功能：开启后，插入 iPhone 时会自动打开 CarPlay。"
+                text: autoFailed===2 ? "It went off by itself: the app did not open the last two times it was started with the car. You can turn it on again." :
+                          autoFailed ? "The setting could not be changed. Close the app, open it and try again." :
+                          autoStart ? "On (experimental). SensusCarPlay gets ready about a minute after the car is started. After the next start, open the app once: only then does it stay on. If the app does not open, restart the car once more, or plug in a USB stick with a file named SensusCarPlay-off." :
+                                      "Off. Experimental: turn it on to have CarPlay open by itself when you plug in the iPhone."
             }
             Text {
                 x: 22; anchors.bottom: parent.bottom; anchors.bottomMargin: 40; width: parent.width-44
                 wrapMode: Text.WordWrap; font.pixelSize: 20; color: secondary
-                text: "SensusCarPlay "+root.version+"\n基于 Lasse Heitgres 的 LIVI（https://github.com/f-io/LIVI）。GPL-3.0，不提供担保。"
+                text: "SensusCarPlay "+root.version+"\nBased on LIVI by Lasse Heitgres (https://github.com/f-io/LIVI). GPL-3.0, no warranty."
             }
         }
         // ---- the test: how far it has come, and the reports

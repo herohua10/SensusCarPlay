@@ -12,7 +12,9 @@ except ImportError:
     _QT = False
 
 _SOURCE = Path(__file__).resolve().parent / 'qml' / 'carplay-icon-black-bg.png'
+_GREEN = Path(__file__).resolve().parent / 'qml' / 'carplay-icon-green-wikimedia.png'
 _ARTWORK = None
+_GREEN_ART = None
 # The head unit tile shows ~120px of artwork inside a 176px icon (720 / 1056 in the old layout).
 _VISIBLE_FRAC = 720 / 1056
 
@@ -28,7 +30,23 @@ class IconImage:
         return True
 
 
-def _artwork():
+def _drop_solid_backdrop(im: Image.Image, *, lum_max: int = 48) -> Image.Image:
+    """Turn opaque black (or near-black) backdrop transparent; keep the white glyph."""
+    im = im.copy()
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            if a < 8:
+                continue
+            if r > 190 and g > 190 and b > 190:
+                continue
+            if max(r, g, b) <= lum_max:
+                px[x, y] = (0, 0, 0, 0)
+    return im
+
+
+def _artwork(*, transparent_backdrop: bool):
     global _ARTWORK
     if _ARTWORK is None:
         im = Image.open(_SOURCE).convert('RGBA')
@@ -45,11 +63,14 @@ def _artwork():
             )
             im = im.crop(square)
         _ARTWORK = im
-    return _ARTWORK.copy()
+    im = _ARTWORK.copy()
+    if transparent_backdrop:
+        im = _drop_solid_backdrop(im)
+    return im
 
 
-def _composite(size, visible_frac):
-    art = _artwork()
+def _composite(size, visible_frac, transparent_backdrop: bool):
+    art = _artwork(transparent_backdrop=transparent_backdrop)
     canvas = Image.new('RGBA', (size, size), (0, 0, 0, 0))
     inner = max(1, round(size * visible_frac))
     scaled = art.resize((inner, inner), Image.Resampling.LANCZOS)
@@ -60,11 +81,44 @@ def _composite(size, visible_frac):
 
 def car():
     # For the iPhone's screen, which rounds the corners itself.
-    return _composite(120, 1.0)
+    return _composite(120, 1.0, transparent_backdrop=False)
 
 
 def draw(size):
-    return _composite(size, _VISIBLE_FRAC)
+    # Head-unit tiles and launcher: no opaque square behind the glyph.
+    return _composite(size, _VISIBLE_FRAC, transparent_backdrop=True)
+
+
+def _green_artwork():
+    global _GREEN_ART
+    if _GREEN_ART is None:
+        path = _GREEN if _GREEN.is_file() else Path(__file__).resolve().parent / 'qml' / 'carplay-icon-green-src.png'
+        im = Image.open(path).convert('RGBA')
+        bbox = im.getbbox()
+        if bbox:
+            w, h = bbox[2] - bbox[0], bbox[3] - bbox[1]
+            side = max(w, h)
+            cx, cy = (bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2
+            square = (
+                int(cx - side / 2),
+                int(cy - side / 2),
+                int(cx + side / 2),
+                int(cy + side / 2),
+            )
+            im = im.crop(square)
+        _GREEN_ART = im
+    return _GREEN_ART.copy()
+
+
+def draw_green(size):
+    """Full-screen header: official green squircle (2400px Wikimedia source, scaled)."""
+    art = _green_artwork()
+    canvas = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+    inner = max(1, round(size * _VISIBLE_FRAC))
+    scaled = art.resize((inner, inner), Image.Resampling.LANCZOS)
+    offset = ((size - inner) // 2, (size - inner) // 2)
+    canvas.alpha_composite(scaled, offset)
+    return IconImage(canvas)
 
 
 if _QT:
@@ -147,6 +201,8 @@ if __name__ == '__main__':
     for name, size in [('logo', 106), ('icon', 84), ('app_pane', 84), ('mini', 80), ('tile', 176)]:
         if not draw(size).save(str(folder / (name + '.png'))):
             raise RuntimeError(name)
+    if not draw_green(106).save(str(folder / 'logo-green.png')):
+        raise RuntimeError('logo-green')
     if _QT:
         if not devices().save(str(folder / 'devices.png')):
             raise RuntimeError('devices')
