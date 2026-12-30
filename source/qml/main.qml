@@ -9,7 +9,7 @@ Item {
     property int placeHeight: 0
     property int banner: 0
     property int full: 0
-    property string version: "1.0.12 beta"
+    property string version: "1.0.16 beta"
     property int activePane: 0
     property int nativeHost: 0
     property int running: 0
@@ -375,20 +375,32 @@ Item {
             objectName: "carplay"
             anchors.fill: parent; visible: !!playing && big; z: 1; color: "black"
             Text { anchors.centerIn: parent; font.pixelSize: 26; color: secondary; text: "正在等待 CarPlay…" }
-            MouseArea {
-                id: finger
-                anchors.fill: parent; enabled: !!full; preventStealing: true
-                // One number: x, y, 1 the finger is down, 2 it moves
-                function tell(m,bits) {
-                    var x=Math.max(0,Math.min(747,Math.floor(m.x*748/width))), y=Math.max(0,Math.min(855,Math.floor(m.y*856/height)));
-                    root.probe(0x1000000+x+y*1024+bits*0x100000);
+            // As Qt 5.1 has it. It says nothing of a finger that leaves while there are more than maximumTouchPoints,
+            // so all of them are let in and the third is left out here.
+            MultiPointTouchArea {
+                id: finger; objectName: "fingers"
+                anchors.fill: parent; enabled: !!full
+                minimumTouchPoints: 1; maximumTouchPoints: 10
+                property var slots: ({})                 // which of the two a touch is
+                // One number for one finger: x, y, 1 down and 3 moves, and which of the two it is.
+                function tell(points,bits) {
+                    for(var i=0;i<points.length;i++) {
+                        var p=points[i], id=p.pointId;
+                        if(slots[id]===undefined) {
+                            var used=0;
+                            for(var k in slots) used|=1<<slots[k];
+                            if(!bits || used===3) continue;
+                            slots[id]=used&1;
+                        }
+                        var x=Math.max(0,Math.min(747,Math.floor(p.x*748/width))), y=Math.max(0,Math.min(855,Math.floor(p.y*856/height)));
+                        root.probe(0x1000000+x+y*1024+bits*0x100000+slots[id]*0x800000);
+                        if(!bits) delete slots[id];
+                    }
                 }
-                property int lastX: 0
-                property int lastY: 0
-                onPressed: { lastX=mouse.x; lastY=mouse.y; tell(mouse,1) }
-                onPositionChanged: { lastX=mouse.x; lastY=mouse.y; tell(mouse,3) }
-                onReleased: tell(mouse,0)
-                onCanceled: tell({x:lastX,y:lastY},0)
+                onPressed: tell(touchPoints,1)
+                onUpdated: tell(touchPoints,3)
+                onReleased: tell(touchPoints,0)
+                onCanceled: tell(touchPoints,0)
             }
         }
         // A touch anywhere in the tile opens the whole screen, nothing else.

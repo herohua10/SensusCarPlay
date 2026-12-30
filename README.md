@@ -4,6 +4,51 @@ An independent CarPlay receiver for Volvo Sensus IHU 3.2: CarPlay on the centre 
 
 Based on LIVI by Lasse Heitgres (https://github.com/f-io/LIVI)
 
+## If the iPhone does not connect
+
+If the app stays on "iPhone: waiting", or the car shows a CarPlay connection error, the car's own CarPlay may be taking the iPhone first. These steps helped a user with a V60 (MY2020, IHU 3.2):
+
+1. In the car's settings, turn off the automatic start of Apple CarPlay.
+2. Plug the iPhone in and open the car's own CarPlay by hand once.
+3. Unplug the iPhone.
+4. Open SensusCarPlay and tap **Connect**.
+5. Only now plug the iPhone in again.
+
+This is a workaround and may not help in every car. If it does not, please [open an issue](https://github.com/klusekP/SensusCarPlay-Source/issues) with your car's model and year, IHU version, iOS version and the report from **Settings > Test > Save to USB**.
+
+## 1.0.16-beta • Tidying up touch and the wireless test
+
+- **Two fingers on the map work in the car.** A finger that is on the screen while the iPhone disconnects is no longer still down for the next connection.
+- **Wireless test no longer switches the source of the car's internet.** The test in the car showed that it does not help: the radio then cannot reach the hotspot at all. If a test of 1.0.14 or 1.0.15 was cut short, the car's own SIM is put back at the next start.
+- The report of the wireless test no longer repeats the same error hundreds of times.
+- Wireless CarPlay does not work yet: the iPhone joins the car's hotspot, but does not reach the radio from there.
+
+## 1.0.15-beta • The app opens again
+
+**1.0.14 does not open in the car: please update.** Its screen used something that the car's Qt 5.1 does not have. The car then waited for the app and did not open others, such as Homebrew, either. If that happened: hold the button below the centre screen until the radio restarts, then open Homebrew first and update.
+
+- The app opens again, with two fingers on the map as described for 1.0.14.
+- If the screen of the app cannot be loaded, a plain one with a message is shown, so that the car does not go on waiting.
+- **With a USB stick plugged in, the reports are written to it from the start**, in the folder `SensusCarPlay`, as well as in the car. Reports of the same name from before are replaced. Without a stick nothing changes.
+- Each version is now checked against what Qt 5.1 has before it is released.
+
+## 1.0.14-beta • Two fingers on the map, and a try at wireless
+
+CarPlay over the cable works as in 1.0.13.
+
+- **Two fingers on the centre screen** are now passed on to the phone, so the map can be zoomed and turned the way it is in a factory CarPlay. One finger works as before.
+- **Wireless test** now also, once the phone is there over Bluetooth, asks the car's connectivity module to take its internet from the radio for the length of the test, in case that is what lets the phone reach the radio through the hotspot. It is put back to the car's own SIM when the test ends, and the next start puts it back too, should the test be cut short. The car may be without its own internet while the test runs.
+- The report of that test now says whether the car really changed the source, what the radio's routes and network counters are before, during and after it, and what kind of address knocks at the receiver. These are only read; whole addresses are not in the report.
+
+## 1.0.13-beta • Readings for wireless CarPlay and for two fingers on the map
+
+CarPlay over the cable works as in 1.0.12. This version only collects what is needed for the next steps.
+
+- **Copy programs to USB** (Settings, **Test**) now copies the radio's programs that talk to the car's connectivity module, which makes the Wi-Fi hotspot. It only reads them. The files belong to Volvo and may contain the name and password of your hotspot: do not publish them.
+- **Wireless test** also reads three more values from the module. They may tell the hotspot's channel and where the car takes its internet from.
+- The report says how many fingers the centre screen notices at once. Two fingers do not zoom the map yet.
+- **Not tested in the car yet.**
+
 ## 1.0.12-beta • The car icon in CarPlay works
 
 - The icon that iOS adds to the CarPlay screen now has the look and the name of SensusCarPlay, instead of an empty placeholder.
